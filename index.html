@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Document Processing Assistant</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Document Processing AI</h1>
+                </div>
+                <div class="status-indicator">
+                    <div id="status-dot" class="status-dot"></div>
+                    <span id="status-text">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages">
+                    <div class="welcome-message">
+                        <div class="welcome-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>Intelligent Document Processing Assistant</h2>
+                        <p>Ask me anything about "Accelerate intelligent document processing with generative AI on AWS"! I can help you understand the concepts, AWS services, and implementation strategies.</p>
+                        <div class="example-questions">
+                            <h3>Ask about intelligent document processing:</h3>
+                            <div class="example-grid">
+                                <button class="example-btn" onclick="askExample('What is intelligent document processing with generative AI?')">
+                                    <i class="fas fa-brain"></i> Main Concept
+                                </button>
+                                <button class="example-btn" onclick="askExample('Which AWS services are discussed for document processing?')">
+                                    <i class="fab fa-aws"></i> AWS Services
+                                </button>
+                                <button class="example-btn" onclick="askExample('How does generative AI accelerate document processing?')">
+                                    <i class="fas fa-rocket"></i> AI Acceleration
+                                </button>
+                                <button class="example-btn" onclick="askExample('What are the key business benefits mentioned?')">
+                                    <i class="fas fa-chart-line"></i> Business Benefits
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="input-container">
+                        <div class="input-wrapper">
+                            <input type="text" id="user-input" placeholder="Ask me about intelligent document processing with generative AI on AWS..." maxlength="500">
+                            <button id="send-btn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-actions">
+                            <a href="https://ssylxqeqdj.execute-api.us-east-1.amazonaws.com/prod/download-document/" download class="action-btn">
+                                <i class="fas fa-download"></i> Download Document
+                            </a>
+                            <button class="action-btn" onclick="clearChat()">
+                                <i class="fas fa-trash"></i> Clear Chat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-info-circle"></i> System Info</h3>
+                    <div class="info-card">
+                        <div class="info-item">
+                            <span class="label">Status:</span>
+                            <span id="system-status" class="value">Checking...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Version:</span>
+                            <span class="value">1.0.0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Mode:</span>
+                            <span class="value">Multimodal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-bar"></i> Statistics</h3>
+                    <div class="stats-card">
+                        <div class="stat-item">
+                            <div class="stat-number" id="queries-count">0</div>
+                            <div class="stat-label">Queries</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="uploads-count">0</div>
+                            <div class="stat-label">Uploads</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cogs"></i> Features</h3>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <i class="fas fa-file-text"></i>
+                            <span>Text Analysis</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-image"></i>
+                            <span>Image Processing</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-eye"></i>
+                            <span>OCR Recognition</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fab fa-aws"></i>
+                            <span>AWS Integration</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Processing your request...</p>
+            </div>
+        </div>
+
+        <!-- Image Modal -->
+        <div id="image-modal" class="image-modal" onclick="closeImageModal()">
+            <span class="image-modal-close">&times;</span>
+            <img id="modal-image" src="" alt="">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
